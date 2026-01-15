@@ -9,8 +9,8 @@ from tqdm import tqdm
 import re
 import pandas as pd
 
-from add_da.datasets.obs_model_datasets import ATMSPredictionDataset, parse_features
-from add_da.models.obs_models import H_MLP, H_ResidualMLP, count_parameters
+from deep_obs.datasets import ATMSPredictionDataset, parse_features
+from deep_obs.models import H_MLP, H_ResidualMLP, count_parameters
 
 
 def test(args, model, device, test_loader):

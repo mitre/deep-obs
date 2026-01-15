@@ -12,9 +12,8 @@ import math
 import yaml
 from tqdm import tqdm
 
-from add_da.datasets.obs_model_datasets import ATMSPredictionDataset, parse_features
-from add_da.models.obs_models import H_MLP, H_ResidualMLP, count_parameters
-
+from deep_obs.datasets import ATMSPredictionDataset, parse_features
+from deep_obs.models import H_MLP, H_ResidualMLP, count_parameters
 
 
 def train(args, model, device, train_loader, optimizer, writer, epoch):

@@ -7,7 +7,7 @@ from datetime import datetime
 import os
 import traceback
 
-from download_from_ufs_replay import generate_dates, get_next_datetime
+from deep_obs.download_from_ufs_replay import generate_dates, get_next_datetime
 
 
 def open_xr(file_name, squeeze=None, verbose=False):

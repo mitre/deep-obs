@@ -1,29 +1,36 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "obs_model"
+name = "deep_obs"
 version = "0.0.1"
 authors = [
     { name="Kelsey Lieberman", email="kelseylieberman@mitre.org"},
-    { name="Mohammad Alam", email="malam@mitre.org"},
-    { name="Matt Bender", email="mbender@mitre.org"},
-    { name="Josh DaRosa", email="jdarosa@mitre.org"},
-    { name="Nick Krall", email="nkrall@mitre.org"},
-    { name="Chris Miller", email="cwmiller@mitre.org"},
-    { name="Nick Silverman", email="nsilverman@mitre.org"},
 ]
-description = "Deep-Learned Observation Operators for Artificial Intelligence Weather Forecasting Models"
+description = "Deep-Learned Observation Operators"
 readme = "readme.md"
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3"
 ]
-
-[build-system]
-requires = ["setuptools", "setuptools-scm"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.dynamic]
-version = {attr = "obs_model.__version__"}
+dependencies = [
+    "numpy",
+    "pandas",
+    "torch",
+    "tensorboard",
+    "scikit-learn",
+    "tqdm",
+    "ipykernel",
+    "seaborn",
+    "cartopy",
+    "matplotlib",
+]
 
 [tool.setuptools.packages.find]
-include = ["obs_model", "obs_model.*"]
+where = ["src"]
+
+
+
+
 
