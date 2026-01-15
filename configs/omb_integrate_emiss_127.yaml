@@ -1,0 +1,45 @@
+## Data parameters
+normalize_inputs: True
+normalize_outputs: True
+val_percent: 20. # Percentage of training samples to use for validation.
+input_features:
+  - ['tmp', 'model_levels']
+  - ['spfh', 'model_levels']
+  - pressfc
+  - tmpsfc
+  - ugrd10m
+  - vgrd10m
+  - clwmr-integrated # Not normalized
+  - grle-integrated # Not normalized
+  - icmr-integrated # Not normalized
+  - rwmr-integrated # Not normalized
+  - snmr-integrated # Not normalized
+  - Sat_Zenith_Angle
+  - Scan_Angle
+  - Sat_Azimuth_Angle
+  - ['Emissivity', 'channels'] # Add emissivity
+  - ['Observation', 'channels'] # Include observation as input
+output_features:
+   - ['Obs_Minus_Forecast_adjusted', 'channels'] # Predict observation minus background(omb)
+
+## Model parameters
+model_arch: MLP
+batch_norm: True
+hidden_layers: # Number of nuerons in hidden layers of MLP
+  - 384
+  - 512
+  - 64
+
+## Training/optimization parameters
+batch_size: 1024
+test_batch_size: 1024
+epochs: 200
+learning_rate: 0.001
+weight_decay: 0.00001
+patience: 20 # How many epochs to wait for validation loss to decrease before halting training
+
+## Logging/saving parameters
+log_interval: 10 # How often to print loss during training
+save_every: 5 # How often to save model weights (in epochs)
+base_run_dir: 'outputs/' # Directory to store outputs in
+seed: 1 # Random seed
