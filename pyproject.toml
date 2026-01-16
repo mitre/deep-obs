@@ -25,6 +25,7 @@ dependencies = [
     "seaborn",
     "cartopy",
     "matplotlib",
+    "s3fs"
 ]
 
 [tool.setuptools.packages.find]

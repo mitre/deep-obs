@@ -68,9 +68,9 @@ if __name__ == '__main__':
             "option to download files every few days, instead of every day.")
     parser.add_argument('dest_dir', help="Path to local directory where data " \
                         "will be saved.")
-    parser.add_argument('--start_date', type=int, nargs=3, default=[2023, 1, 1], 
+    parser.add_argument('--start_date', type=int, nargs=3, default=[2022, 1, 1], 
                         help="Date to start downloading data.")
-    parser.add_argument('--end_date', type=int, nargs=3, default=[2023, 12, 31],
+    parser.add_argument('--end_date', type=int, nargs=3, default=[2022, 12, 31],
                         help="Date to stop downloading data.")
     parser.add_argument('--hours', nargs='+', default=['00', '06', '12', '18'],
                         help="Hours to download data. By default, we use all 4" \
@@ -105,7 +105,9 @@ if __name__ == '__main__':
                            interval_days=args.interval_days, 
                            min_date=args.min_date, max_date=args.max_date)
     if args.verbose:
-        print(dates)
+        print(f"Downloading data for the following dates at these times: {args.hours}.")
+        for date in dates:
+            print(date)
     
     # Cycle through valid dates and hours and download all files for each
     s3 = s3fs.S3FileSystem(anon=True)
