@@ -11,7 +11,6 @@ This library enables:
 
 - **Learned Mappings**: Replace classic radiative transfer models with fast deep neural networks.
 - **Direct Innovation Prediction**: Improve the fidelity of the model by predicting innovations (observation minus background (OMB) of CRTM) directly.
-- **AI Forecast Models with Observation Operators**: Use code from this repository to add an observation operator to your AI weather forecasting or data assimilation models.
 
 ## 🚀 Installation
 Below is an example of how to install an editable version of the `deep_obs` package.
@@ -45,32 +44,34 @@ python src/deep_obs/preprocess_data.py \
     --preprocessed_dir data/2022_preprocessed
 ~~~
 
-3. **Generate configs.** `generate_configs.py` splits the data into a train and test split and calculates the mean and standard deviation of each feature in the train split. This example command gets the configurations for clear-sky ocean points from 2022.
+3. **Generate configs.** `generate_configs.py` splits the data into a train and test split and calculates the mean and standard deviation of each feature in the train split. This example command gets the configurations for clear-sky ocean scene from 2022.
 ~~~
 python src/deep_obs/generate_configs.py \
     --preprocessed_dir data/2022_preprocessed \
-    --data_config_dir data_configs/2022_valid_sea_clear \
-    --constraints valid_obs sea_only clear_sky
+    --data_config_dir data_configs/2022_valid_ocean_clear \
+    --constraints valid_obs ocean_only clear_sky
 ~~~
 
-### Training the models
-`train.py` trains models using specified configurations. This example command trains a model using the config `configs/omb_127.yaml`. This configuration trains a model that predicts innovations (observation minus background (OMB)) using all 127 model levels available in the UFS replay model states.
+### Training a model
+`train.py` trains models using specified configurations. This example command :
+- Uses the config `configs/innovations_127.yaml` to train a model that predicts innovations (observation minus background (OMB)) using all 127 model levels available in the UFS replay model states
+- Trains the model on the clear-sky ocean scene using the configs in `data_configs/2022_valid_sea_clear` that were generated in the previous step.
 ~~~
 python src/deep_obs/train.py \
-    --config configs/omb_127.yaml \
+    --config configs/innovations_127.yaml \
     --preprocessed_dir data/2022_preprocessed \
-    --data_config_dir data_configs/2022_valid_sea_clear \
-    --run_name omb_127_sea_clear
+    --data_config_dir data_configs/2022_valid_ocean_clear \
+    --run_name innovations_127_ocean_clear
 ~~~
 
-### Testing the model
-`test.py` tests pre-trained models on specified datasets. This example command tests the model that we trained in the previous step.
+### Testing a model
+`test.py` tests pre-trained models on specified datasets. This example command tests the model that we trained in the previous step on the test set.
 ~~~
 python src/deep_obs/test.py \
-    --config configs/omb_127.yaml \
+    --config configs/innovations_127.yaml \
     --preprocessed_dir data/2022_preprocessed \
-    --data_config_dir data_configs/2022_valid_sea_clear \
-    --run_name omb_127_sea_clear
+    --data_config_dir data_configs/2022_valid_ocean_clear \
+    --run_name innovations_127_ocean_clear
 ~~~
 
 ## 📜 Citation

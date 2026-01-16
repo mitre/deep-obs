@@ -43,7 +43,8 @@ def get_unnormalized_results(results_dir, means_and_stdevs_file, output_features
         aux_info.loc[aux_info['clw_obs'] == 1000, 'clw_obs'] = np.nan
 
         # Extract surface type from integer land variable
-        aux_info['Surface Type'] = aux_info['land'].replace({0: 'Sea', 1: 'Land', 2: 'Ice'})
+        if 'land' in aux_info.columns:
+            aux_info['Surface Type'] = aux_info['land'].replace({0: 'Sea', 1: 'Land', 2: 'Ice'})
 
         # Extract timefolder form filename
         aux_info['timefolder'] = aux_info['filename'].str.rsplit('.', n=1).str[0]

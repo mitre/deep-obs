@@ -65,7 +65,7 @@ if __name__ == '__main__':
                         help="Percentage of observations to put into the train set.")
     parser.add_argument('--seed', type=int, default=1,
                         help="Random seed.")
-    parser.add_argument('--constraints', nargs='+', default=['valid_obs', 'sea_only', 'clear_sky'],
+    parser.add_argument('--constraints', nargs='+', default=['valid_obs', 'ocean_only', 'clear_sky'],
                         help='Constraints of observations to include.')
     parser.add_argument('--dont_normalize', default=["spfh", "clwmr", "grle", "icmr", "rwmr", "snmr", "nicp", "ntrnc",
                         "clwmr-integrated", "grle-integrated", "icmr-integrated", "rwmr-integrated", "snmr-integrated"], 
@@ -77,7 +77,7 @@ if __name__ == '__main__':
     N_MODEL_LEVELS = 127 # Number of model levels in UFS replay data
     INVALID_VALUE = 9.9999998e+10 # Value corresponding to nan in ATMS data
     CLEAR_SKY_THRESHOLD = 0.05 # Threshold to determine whether a pixel is clear sky
-    IMPLEMENTED_CONSTRAINTS = ['valid_obs', 'sea_only', 'clear_sky', 'valid_bilinear']
+    IMPLEMENTED_CONSTRAINTS = ['valid_obs', 'ocean_only', 'clear_sky', 'valid_bilinear']
 
     for constraint in args.constraints:
         assert constraint in IMPLEMENTED_CONSTRAINTS, f'{constraint=} is not in {IMPLEMENTED_CONSTRAINTS=}.'
@@ -100,12 +100,12 @@ if __name__ == '__main__':
         if 'valid_obs' in args.constraints:
             constraint_bools['valid_obs'] = -df[[f'Observation-{i}' for i in range(N_OBS_CHANNELS)]].eq(INVALID_VALUE).any(axis=1)
 
-        # Filter out samples that are not on the 'sea' according to the land-bilinear variable
-        if 'sea_only' in args.constraints:
-            constraint_bools['sea_only'] = df[f'land-bilinear'].eq(0)
+        # Filter out samples that are not on the 'ocean' according to the land-bilinear variable
+        if 'ocean_only' in args.constraints:
+            constraint_bools['ocean_only'] = df[f'land-bilinear'].eq(0)
         
         # Filter out samples that have NaN values for bilinear variables
-        # Not necessary if using the sea_only constraint or not using any bilinear variables
+        # Not necessary if using the ocean_only constraint or not using any bilinear variables
         if 'valid_bilinear' in args.constraints:
             constraint_bools['valid_bilinear'] = -df[f'land-bilinear'].isna()
 
