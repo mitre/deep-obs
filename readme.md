@@ -54,10 +54,10 @@ python src/deep_obs/generate_configs.py \
 ~~~
 
 ### Training the models
-`train.py` trains models using specified configurations. This example command trains a model that predicts innovations (observation minus background (OMB)) on the data we prepared in the previous steps.
+`train.py` trains models using specified configurations. This example command trains a model using the config `configs/omb_127.yaml`. This configuration trains a model that predicts innovations (observation minus background (OMB)) using all 127 model levels available in the UFS replay model states.
 ~~~
 python src/deep_obs/train.py \
-    --config configs/atms_predictor/127_omb_more.yaml \
+    --config configs/omb_127.yaml \
     --preprocessed_dir data/2022_preprocessed \
     --data_config_dir data_configs/2022_valid_sea_clear \
     --run_name omb_127_sea_clear
@@ -67,7 +67,7 @@ python src/deep_obs/train.py \
 `test.py` tests pre-trained models on specified datasets. This example command tests the model that we trained in the previous step.
 ~~~
 python src/deep_obs/test.py \
-    --config configs/atms_predictor/127_omb_more.yaml \
+    --config configs/omb_127.yaml \
     --preprocessed_dir data/2022_preprocessed \
     --data_config_dir data_configs/2022_valid_sea_clear \
     --run_name omb_127_sea_clear

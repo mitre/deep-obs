@@ -56,18 +56,17 @@ def convert_to_array(dataset, nickname=None, verbose=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Script that extracts data needed"
-                        "for training ATMS emulator. Saves all bfg, sfg, and ATMS" \
-                        "data from a given timefolder in a pandas dataframe " \
-                        "in .parquet format.")
+                        "for training an observation operator. Saves all bfg, sfg, and ATMS" \
+                        "data from a given timefolder in a pandas dataframe in .parquet format.")
     parser.add_argument('--original_dir', '-od', help="Path to local directory where original " \
                         "data is saved.", required=True)
     parser.add_argument('--preprocessed_dir', '-pd', help="Path to local directory where " \
                         "where preprocessed data will be saved.", required=True)
-    parser.add_argument('--start_date', type=int, nargs=3, default=[2023, 1, 1], 
+    parser.add_argument('--start_date', type=int, nargs=3, default=[2022, 1, 1], 
                         help="Date to start preprocessing data.")
-    parser.add_argument('--end_date', type=int, nargs=3, default=[2023, 12, 31],
+    parser.add_argument('--end_date', type=int, nargs=3, default=[2022, 12, 31],
                         help="Date to stop preprocessing data.")
-    parser.add_argument('--hours', nargs='+', default=['00', '06', '12', '18'],
+    parser.add_argument('--hours', type=int, nargs='+', default=[0, 6, 12, 18],
                         help="Hours to preprocess data. By default, we use all 4" \
                             "available hours per day.")
     parser.add_argument('--interval_days', type=int, default=3, 
@@ -154,7 +153,9 @@ if __name__ == '__main__':
                         interval_days=args.interval_days, min_date=args.min_date, max_date=args.max_date)
     datehours = [(date, hour) for date in dates for hour in args.hours]
     if args.verbose:
-        print(datehours)
+        print(f"Preprocessing data for the following dates at these times: {args.hours}.")
+        for date in dates:
+            print(date.date())
 
     if args.sfg_vars_integrate is not None:
         for sfg_var in args.sfg_vars:
@@ -185,12 +186,12 @@ if __name__ == '__main__':
 
 
     for (date, hour) in datehours:
-        timefolder = f'{date.year}{date.month:02}{date.day:02}{hour}'
+        timefolder = f'{date.year}{date.month:02}{date.day:02}{hour:02}'
         
         if args.analysis_model_state:
             # If using analysis model states, get bfg and sfg from fhr00 of the next time folder
             # and _anl ATMS file
-            next_datetime = get_next_datetime(date.year, date.month, date.day, int(hour))
+            next_datetime = get_next_datetime(date.year, date.month, date.day, hour)
             next_timefolder = f"{next_datetime.year}{next_datetime.month:02d}{next_datetime.day:02d}{next_datetime.hour:02d}"
             sfg_file = osp.join(osp.join(args.original_dir, next_timefolder, f'sfg_{next_timefolder}_fhr00_control'))
             bfg_file = osp.join(osp.join(args.original_dir, next_timefolder, f'bfg_{next_timefolder}_fhr00_control'))
@@ -236,7 +237,7 @@ if __name__ == '__main__':
                 if args.sfg_vars_integrate is not None:
                     for i, sfg_var in enumerate(args.sfg_vars_integrate):
                         feature_vals = df[[f'{sfg_var}-{j}' for j in range(N_MODEL_LEVELS)]]
-                        df[f'{sfg_var}-integrated'] = np.trapz(feature_vals, PRESSURES)
+                        df[f'{sfg_var}-integrated'] = np.trapezoid(feature_vals, PRESSURES)
             
             if args.bfg_vars is not None:
                 bfg_vals = bfg_data.sel(

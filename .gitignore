@@ -24,4 +24,5 @@ MANIFEST
 .ipynb_checkpoints
 logs/*
 data/*
+data_configs/*
 outputs/*

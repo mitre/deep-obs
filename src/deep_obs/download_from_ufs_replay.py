@@ -64,7 +64,7 @@ def get_next_datetime(year, month, day, hour):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(
         description="Script for downloading a specified set of files from the "\
-            "AWS UFS replay repo for specified days and times. Includes an "\
+            "AWS UFS replay repository for specified days and times. Includes an "\
             "option to download files every few days, instead of every day.")
     parser.add_argument('--dest_dir', help="Path to local directory where data " \
                         "will be saved.", required=True)
@@ -72,12 +72,12 @@ if __name__ == '__main__':
                         help="Date to start downloading data.")
     parser.add_argument('--end_date', type=int, nargs=3, default=[2022, 12, 31],
                         help="Date to stop downloading data.")
-    parser.add_argument('--hours', nargs='+', default=['00', '06', '12', '18'],
+    parser.add_argument('--hours', type=int, nargs='+', default=[0, 6, 12, 18],
                         help="Hours to download data. By default, we use all 4" \
                             "available hours per day.")
     parser.add_argument('--interval_days', type=int, default=3, 
                         help="Determines the number of days to skip between " \
-                        "valid days. (eg, 3 means data will be downloaded every 3 days)." \
+                        "valid days. (e.g., 3 means data will be downloaded every 3 days)." \
                         "Note: we download from all --hours on valid days.")
     parser.add_argument('--min_date', type=int, nargs=3, default=None, 
                         help="Optional argument to allow parallelization. " \
@@ -105,7 +105,7 @@ if __name__ == '__main__':
                            interval_days=args.interval_days, 
                            min_date=args.min_date, max_date=args.max_date)
     if args.verbose:
-        print(f"Downloading data for the following dates at these times: {args.hours}.")
+        print(f"Downloading data at these hours {args.hours} for the following dates.")
         for date in dates:
             print(date.date())
     
@@ -113,7 +113,7 @@ if __name__ == '__main__':
     s3 = s3fs.S3FileSystem(anon=True)
     for date in dates:
         for hour in args.hours:
-            timefolder = f'{date.year}{date.month:02}{date.day:02}{hour}'
+            timefolder = f'{date.year}{date.month:02}{date.day:02}{hour:02}'
             os.makedirs(osp.join(args.dest_dir, timefolder, 'gsi'), exist_ok=True)
             for file_format in args.file_formats:
                 file_name = file_format.format(timefolder)
@@ -123,9 +123,10 @@ if __name__ == '__main__':
                 # Skip donwloading the file if the dst_path already exists
                 if not osp.exists(dst_path) or not args.skip_existing:
                     try:
-                        s3.get(src_path, dst_path)
                         if args.verbose:
-                            print(f'Copied {src_path} to {dst_path}')
+                            print(f'Copying {src_path} to {dst_path}')
+                        s3.get(src_path, dst_path)
+                            
                     except:
                         print(f'ERROR: {src_path}')
                 else:
