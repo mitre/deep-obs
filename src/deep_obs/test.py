@@ -65,7 +65,7 @@ def init_arguments():
                         "in checkpoints directory with weights to use for testing. " \
                         "If None, will use the last epoch with best_val_loss "
                         "in the checkpoints dir.")
-    parser.add_argument('--data_config_folder', '-dc', required=True, 
+    parser.add_argument('--data_config_dir', '-dc', required=True, 
                         help="Name of folder with config information about the data." \
                         "including test_data_file and means_and_stedevs_file.")
     parser.add_argument('--test_data_file', '-tf', default='config_1_80.0_test.csv', 
@@ -74,9 +74,9 @@ def init_arguments():
                         action=argparse.BooleanOptionalAction,
                         help="Whether the path given in test_data_file is an absolute path." \
                         "If True, test_data_file is assumed to be a full path. If False, " \
-                        "test_data_file is assumed to be in data_config_folder.")
+                        "test_data_file is assumed to be in data_config_dir.")
     parser.add_argument('--means_and_stdevs_file', default='config_1_80.0_means_and_stdevs.csv',
-                        help="Name of file with means and standard deviations in the data_config_folder.")
+                        help="Name of file with means and standard deviations in the data_config_dir.")
     parser.add_argument('--aux_features', nargs='+', default=['lat', 'lon', 'filename', 'Obs_Time', 'land-bilinear', 'clw_obs'],
                         help='Features to output as auxilliary info for analysis.')
     parser.add_argument('--model_levels', nargs='*', default=list(range(127)),
@@ -159,8 +159,8 @@ if __name__ == '__main__':
 
     # Get data
     sample_info_file = args.test_data_file if args.test_data_file_abs \
-        else osp.join(args.data_config_folder, args.test_data_file)
-    means_and_stdevs_file = osp.join(args.data_config_folder, args.means_and_stdevs_file)
+        else osp.join(args.data_config_dir, args.test_data_file)
+    means_and_stdevs_file = osp.join(args.data_config_dir, args.means_and_stdevs_file)
     print(f'Using samples in {args.preprocessed_dir} as specified in {sample_info_file}.')
     print(f'Tracking auxilliary features: {args.aux_features}')
     input_features = parse_features(args.input_features, args)

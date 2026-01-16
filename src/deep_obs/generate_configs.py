@@ -59,7 +59,8 @@ if __name__ == '__main__':
     'info to a config directory.')
     parser.add_argument('--preprocessed_dir', '-pd', help="Path to local directory where " \
                         "where preprocessed data is saved.", required=True)
-    parser.add_argument('--config_dir', '-cd', help="Path to config directory to output.")
+    parser.add_argument('--data_config_dir', '-cd', help="Path to directory where all data " \
+                        " configurations will be saved.")
     parser.add_argument('--train_percent', type=float, default=80., 
                         help="Percentage of observations to put into the train set.")
     parser.add_argument('--seed', type=int, default=1,
@@ -83,8 +84,8 @@ if __name__ == '__main__':
 
     random.seed(args.seed)
 
-    if not osp.exists(args.config_dir):
-        os.makedirs(args.config_dir)
+    if not osp.exists(args.data_config_dir):
+        os.makedirs(args.data_config_dir)
 
     # Get all samples that meet constraints
     samples = pd.DataFrame(columns=['timefolder_file', 'idx'])
@@ -126,7 +127,7 @@ if __name__ == '__main__':
         print(f'{timefolder_file} has {len(timefolder_samples)} samples.')
 
     # Save n_constrained to file
-    with open(f'{args.config_dir}/n_constrained.json', 'w') as file:
+    with open(f'{args.data_config_dir}/n_constrained.json', 'w') as file:
         json.dump(n_constrained, file)
     
     print(f'{len(samples):,} samples met all constraints.')
@@ -138,7 +139,7 @@ if __name__ == '__main__':
     split_dfs['train'], split_dfs['test'] = train_test_split(samples, train_size=args.train_percent/100, random_state=args.seed)
     for split_name in split_dfs.keys():
         split_dfs[split_name] = split_dfs[split_name].sort_values(by=['timefolder_file', 'idx']).reset_index(drop=True)
-        split_dfs[split_name].to_csv(f'{args.config_dir}/config_{args.seed}_{args.train_percent}' \
+        split_dfs[split_name].to_csv(f'{args.data_config_dir}/config_{args.seed}_{args.train_percent}' \
                         f'_{split_name}.csv')
         print(f'{split_name} split has {len(split_dfs[split_name]):,} samples.')
 
@@ -155,7 +156,7 @@ if __name__ == '__main__':
                 means_and_stdevs.loc[feature] = [0, 1]
 
     # Save final means_and_stdevs to file
-    means_and_stdevs.to_csv(f'{args.config_dir}/config_{args.seed}_{args.train_percent}_' \
+    means_and_stdevs.to_csv(f'{args.data_config_dir}/config_{args.seed}_{args.train_percent}_' \
                             'means_and_stdevs.csv')
     print(means_and_stdevs)
     

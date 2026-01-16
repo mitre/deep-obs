@@ -66,8 +66,8 @@ if __name__ == '__main__':
         description="Script for downloading a specified set of files from the "\
             "AWS UFS replay repo for specified days and times. Includes an "\
             "option to download files every few days, instead of every day.")
-    parser.add_argument('dest_dir', help="Path to local directory where data " \
-                        "will be saved.")
+    parser.add_argument('--dest_dir', help="Path to local directory where data " \
+                        "will be saved.", required=True)
     parser.add_argument('--start_date', type=int, nargs=3, default=[2022, 1, 1], 
                         help="Date to start downloading data.")
     parser.add_argument('--end_date', type=int, nargs=3, default=[2022, 12, 31],
@@ -107,7 +107,7 @@ if __name__ == '__main__':
     if args.verbose:
         print(f"Downloading data for the following dates at these times: {args.hours}.")
         for date in dates:
-            print(date)
+            print(date.date())
     
     # Cycle through valid dates and hours and download all files for each
     s3 = s3fs.S3FileSystem(anon=True)

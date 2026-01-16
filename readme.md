@@ -33,14 +33,15 @@ python -m pip install -e .
 1. **Download the data.** `download_from_ufs_replay.py` downloads specified data from the UFS replay repo (https://psl.noaa.gov/data/ufs_replay/) to your local system. This example command downloads the data from 2022 used in the paper.
 
 ~~~
-python src/deep_obs/download_from_ufs_replay.py data/ufs_replay
+python src/deep_obs/download_from_ufs_replay.py \
+    --dest_dir data/ufs_replay
 ~~~
 
 2. **Preprocess the data.** `preprocess_data.py` extracts the needed input and output features for each observation and saves them in parquet format for efficient training/testing. This example command preprocesses the data from the previous step.
 
 ~~~
 python src/deep_obs/preprocess_data.py \
-    --original_dir data/ufs_replay \     
+    --original_dir data/ufs_replay \
     --preprocessed_dir data/2022_preprocessed
 ~~~
 
@@ -56,22 +57,20 @@ python src/deep_obs/generate_configs.py \
 `train.py` trains models using specified configurations. This example command trains a model that predicts innovations (observation minus background (OMB)) on the data we prepared in the previous steps.
 ~~~
 python src/deep_obs/train.py \
-    --preprocessed_dir ../data/ufs_atms_tensorized/2023 \
-    --data_config_folder ../data/atms_predictor_configs/2023_valid_sea_clear \
     --config configs/atms_predictor/127_omb_more.yaml \
-    --run_name sea_clear_127_omb_more_2023 \
-    --n_workers 64
+    --preprocessed_dir data/2022_preprocessed \
+    --data_config_dir data_configs/2022_valid_sea_clear \
+    --run_name omb_127_sea_clear
 ~~~
 
 ### Testing the model
 `test.py` tests pre-trained models on specified datasets. This example command tests the model that we trained in the previous step.
 ~~~
 python src/deep_obs/test.py \
-    --preprocessed_dir ../data/ufs_atms_tensorized/2023 \
-    --data_config_folder ../data/atms_predictor_configs/2023_valid_sea_clear \
     --config configs/atms_predictor/127_omb_more.yaml \
-    --run_name sea_clear_127_omb_more_2023 \
-    --n_workers 64
+    --preprocessed_dir data/2022_preprocessed \
+    --data_config_dir data_configs/2022_valid_sea_clear \
+    --run_name omb_127_sea_clear
 ~~~
 
 ## 📜 Citation

@@ -63,13 +63,13 @@ def init_arguments():
                         required=True)
     parser.add_argument('--run_name', '-n', help="Name of output directory.",
                         required=True)
-    parser.add_argument('--data_config_folder', '-dc', required=True, 
+    parser.add_argument('--data_config_dir', '-dc', required=True, 
                         help="Name of folder with config information about the data, " \
                         "including train_data_file and means_and_stedevs_file.")
     parser.add_argument('--train_data_file', '-tf', default='config_1_80.0_train.csv', 
-                        help="Name of file with info about the samples to train on in data_config_folder.")
+                        help="Name of file with info about the samples to train on in data_config_dir.")
     parser.add_argument('--means_and_stdevs_file', default='config_1_80.0_means_and_stdevs.csv',
-                        help="Name of file with means and standard deviations in the data_config_folder.")
+                        help="Name of file with means and standard deviations in the data_config_dir.")
     parser.add_argument('--model_levels', nargs='*', default=list(range(127)),
                         help="Model levels used for input features in sfg files.")
     parser.add_argument('--channels', nargs='*', default=list(range(22)),
@@ -136,9 +136,9 @@ if __name__ == '__main__':
     output_features = parse_features(args.output_features, args) 
     train_dataset = ATMSPredictionDataset(preprocessed_dir=args.preprocessed_dir, 
                                           sample_info_file=\
-                                            osp.join(args.data_config_folder, args.train_data_file),
+                                            osp.join(args.data_config_dir, args.train_data_file),
                                           means_and_stdevs_file=\
-                                            osp.join(args.data_config_folder, args.means_and_stdevs_file),
+                                            osp.join(args.data_config_dir, args.means_and_stdevs_file),
                                           input_features=input_features,
                                           input_integrate=args.input_integrate if hasattr(args, 'input_integrate') else None,
                                           output_features=output_features,
