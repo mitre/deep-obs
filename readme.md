@@ -10,7 +10,7 @@ In numerical weather prediction (NWP) and data assimilation, the observation ope
 This library enables training three types of deep-learned models.
 1. **Models that emulate physics-based observation operators**. These models learn to map the background model states to the CRTM-simulated observations (i.e., $f(x^b)=y^b$)
 2. **Models that replace physics-based observation operators**: These models learn to map the background model states to the actual observations (i.e., $f(x^b)=y^o$)
-3. **Models that predict the innovation directly**: We show that we can more accurately emulate CRTM by predicting the innovations (observation minus background (OMB)), which are used by the data assimilation model, directly (i.e., $f(x^b, y^o)=y^i$).
+3. **Models that predict the innovation directly**: We show that we can more accurately emulate CRTM by predicting the innovations—which are used by the data assimilation model—directly from the model state and actual observations (i.e., $f(x^b, y^o)=y^i$).
 
 ## 🚀 Installation
 Below is an example of how to install an editable version of the `deep_obs` package.
