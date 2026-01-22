@@ -1,16 +1,16 @@
-# deep-obs: Deep-Learned Observation Operators
-`deep-obs` is a Python library implementing the methods described in "Deep-Learned Observation Operators for Artificial Intelligence Weather Forecasting Models." It provides a framework for replacing traditional, computationally expensive observation operators, like the Community Radiative Transfer Model (CRTM), with high-fidelity neural network approximations.
+# deep_obs: Deep-Learned Observation Operators
+`deep_obs` is a Python library implementing the methods described in the paper "Deep-Learned Observation Operators for Artificial Intelligence Weather Forecasting Models." It provides a framework for replacing classic, physics-based observation operators, like the [Community Radiative Transfer Model (CRTM)](https://repository.library.noaa.gov/view/noaa/1157), with deep-learned emulators or alternatives. Specifically, code in this repository utilizes data from NOAA's [UFS replay]((https://psl.noaa.gov/data/ufs_replay/)) historical reanalysis dataset to train observation operators for the  [Advanced Technology Microwave Sounder (ATMS)](https://www.nesdis.noaa.gov/our-satellites/currently-flying/joint-polar-satellite-system/advanced-technology-microwave-sounder-atms) sensor.
 
 
 ## 💡 Key Concepts
-In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the model state $x$ to the observation space $y$:
+In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the forecasted model state $x^b$ to the observation space $y^b$. The diffrence between the actual observations $y^o$ and the simulated observations $y^b$, also known as the innovation $y^i$, is then used by the data assimilation mdoel to nudge the initial conditions that are used by the forecast model.
 
-$y=H(x) + \epsilon$
+![](figures/classic_obs.png)
 
-This library enables:
-
-- **Learned Mappings**: Replace classic radiative transfer models with fast deep neural networks.
-- **Direct Innovation Prediction**: Improve the fidelity of the model by predicting innovations (observation minus background (OMB) of CRTM) directly.
+This library enables training three types of deep-learned models.
+1. **Models that emulate physics-based observation operators**. These models learn to map the background model states to the CRTM-simulated observations (i.e., $f(x^b)=y^b$)
+2. **Models that replace physics-based observation operators**: These models learn to map the background model states to the actual observations (i.e., $f(x^b)=y^o$)
+3. **Models that predict the innovation directly**: We show that we can more accurately emulate CRTM by predicting the innovations (observation minus background (OMB)), which are used by the data assimilation model, directly (i.e., $f(x^b, y^o)=y^i$).
 
 ## 🚀 Installation
 Below is an example of how to install an editable version of the `deep_obs` package.
@@ -20,7 +20,7 @@ Below is an example of how to install an editable version of the `deep_obs` pack
 git clone https://git.codev.mitre.org/scm/eida/deep-obs.git
 ```
 
-**2. In the directory of this repository, install an editable version of the `deep_obs` package.**
+**2. In the directory of this repository, install an editable version of the `deep_obs` package using `pyproject.toml`.**
 ```
 cd deep-obs
 python -m pip install -e .
@@ -29,7 +29,7 @@ python -m pip install -e .
 ## 🛠 Usage
 
 ### Downloading and preprocessing the data
-1. **Download the data.** `download_from_ufs_replay.py` downloads specified data from the UFS replay repo (https://psl.noaa.gov/data/ufs_replay/) to your local system. This example command downloads the data from 2022 used in the paper.
+1. **Download the data.** `download_from_ufs_replay.py` downloads specified data from [UFS replay](https://psl.noaa.gov/data/ufs_replay/) to your local system. This example command downloads the data from 2022 used in the paper.
 
 ~~~
 python src/deep_obs/download_from_ufs_replay.py \
@@ -53,9 +53,9 @@ python src/deep_obs/generate_configs.py \
 ~~~
 
 ### Training a model
-`train.py` trains models using specified configurations. This example command :
-- Uses the config `configs/innovations_127.yaml` to train a model that predicts innovations (observation minus background (OMB)) using all 127 model levels available in the UFS replay model states
-- Trains the model on the clear-sky ocean scene using the configs in `data_configs/2022_valid_sea_clear` that were generated in the previous step.
+`train.py` trains models using specified configurations. This example command
+- uses the config `configs/innovations_127.yaml` to train a model that predicts innovations using all 127 model levels available in the UFS replay model states and 
+- trains the model on the clear-sky ocean scene using the configs in `data_configs/2022_valid_sea_clear` that were generated in the previous step.
 ~~~
 python src/deep_obs/train.py \
     --config configs/innovations_127.yaml \
@@ -75,15 +75,14 @@ python src/deep_obs/test.py \
 ~~~
 
 ## 📜 Citation
-If you use this code or the methods in your research, please cite:
+If you use this code or these methods in your research, please cite:
 
 ```
 @article{lieberman2026deep,
   title={Deep-Learned Observation Operators for Artificial Intelligence Weather Forecasting Models},
   author={Kelsey Lieberman, Laura Slivinski, Matt Bender, Chris Miller, Josh DaRosa, Nick Krall, Mohammad Ridhwaan Alam, Nick Silverman, Sergey Frolov},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  journal={XXXX.XXXXX},
   year={2026}
 }
 ```
-
-Copyright ©2026 The MITRE Corporation. ALL RIGHTS RESERVED. Under review. Public Release Case Number XX-XXXX.
+© 2026 THE MITRE CORPORATION. ALL RIGHTS RESERVED. FOR INTERNAL MITRE USE.

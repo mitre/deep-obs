@@ -9,15 +9,15 @@ input_features:
   - tmpsfc
   - ugrd10m
   - vgrd10m
-  - clwmr-integrated # Not normalized
-  - grle-integrated # Not normalized
-  - icmr-integrated # Not normalized
-  - rwmr-integrated # Not normalized
-  - snmr-integrated # Not normalized
+  - clwmr-integrated 
+  - grle-integrated 
+  - icmr-integrated 
+  - rwmr-integrated 
+  - snmr-integrated 
   - Sat_Zenith_Angle
   - Scan_Angle
   - Sat_Azimuth_Angle
-  - ['Emissivity', 'channels'] # Add emissivity
+  - ['Emissivity', 'channels']
   - ['Observation', 'channels'] # Include observation as input
 output_features:
    - ['Obs_Minus_Forecast_adjusted', 'channels'] # Predict observation minus background(omb)
