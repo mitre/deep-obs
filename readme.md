@@ -3,7 +3,7 @@
 
 
 ## 💡 Key Concepts
-In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the forecasted model state $x^b$ to the observation space $y^b$. The diffrence between the actual observations $y^o$ and the simulated observations $y^b$, also known as the innovation $y^i$, is then used by the data assimilation mdoel to nudge the initial conditions that are used by the forecast model.
+In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the forecasted model state $x^b$ to the observation space $y^b$. The diffrence between the actual observations $y^o$ and the simulated observations $y^b$, also known as the innovation $y^i=y^o-y^b$, is then used by the data assimilation mdoel to nudge the initial conditions that are used by the forecast model.
 
 ![](figures/classic_obs.png)
 

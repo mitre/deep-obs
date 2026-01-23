@@ -44,7 +44,7 @@ def get_unnormalized_results(results_dir, means_and_stdevs_file, output_features
 
         # Extract surface type from integer land variable
         if 'land' in aux_info.columns:
-            aux_info['Surface Type'] = aux_info['land'].replace({0: 'Sea', 1: 'Land', 2: 'Ice'})
+            aux_info['Surface Type'] = aux_info['land'].replace({0: 'Ocean', 1: 'Land', 2: 'Ice'})
 
         # Extract timefolder form filename
         aux_info['timefolder'] = aux_info['filename'].str.rsplit('.', n=1).str[0]
