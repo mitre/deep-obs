@@ -26,3 +26,4 @@ logs/*
 data/*
 data_configs/*
 outputs/*
+scratch/*

@@ -3,6 +3,8 @@ from datetime import datetime, timedelta
 import os
 import os.path as osp
 import argparse
+import traceback
+import ssl
 
 
 def generate_dates(start_date, end_date, interval_days=3, min_date=None, 
@@ -110,7 +112,11 @@ if __name__ == '__main__':
             print(date.date())
     
     # Cycle through valid dates and hours and download all files for each
-    s3 = s3fs.S3FileSystem(anon=True)
+    s3 = s3fs.S3FileSystem(
+        anon=True,
+        skip_instance_cache=True,
+        client_kwargs={'endpoint_url': 'https://s3.amazonaws.com', 'region_name': 'us-east-1'}
+    )
     for date in dates:
         for hour in args.hours:
             timefolder = f'{date.year}{date.month:02}{date.day:02}{hour:02}'
@@ -127,8 +133,12 @@ if __name__ == '__main__':
                             print(f'Copying {src_path} to {dst_path}')
                         s3.get(src_path, dst_path)
                             
-                    except:
+                    except Exception as e:
+                        # Immediately fail if there's an SSL error
+                        if isinstance(e, ssl.SSLError) or isinstance(getattr(e, '__cause__', None), ssl.SSLError):
+                            raise
                         print(f'ERROR: {src_path}')
+                        print(traceback.format_exc())
                 else:
                     if args.verbose:
                         print(f'{dst_path} already exists.')
