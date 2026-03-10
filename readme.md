@@ -3,7 +3,7 @@
 
 
 ## 💡 Key Concepts
-In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the forecasted model state $x^b$ to the observation space $y^b$. The diffrence between the actual observations $y^o$ and the simulated observations $y^b$, also known as the innovation $y^i=y^o-y^b$, is then used by the data assimilation mdoel to nudge the initial conditions that are used by the forecast model.
+In numerical weather prediction (NWP) and data assimilation, the observation operator $H$ maps the forecasted model state $x^b$ to the observation space $y^b$. The diffrence between the actual observations $y^o$ and the simulated observations $y^b$, also known as the innovation $y^i=y^o-y^b$, is then used by the data assimilation model to nudge the initial conditions that are used by the forecast model.
 
 ![](figures/classic_obs.png)
 
@@ -55,7 +55,7 @@ python src/deep_obs/generate_configs.py \
 ### Training a model
 `train.py` trains models using specified configurations. This example command
 - uses the config `configs/innovations_127.yaml` to train a model that predicts innovations using all 127 model levels available in the UFS replay model states and 
-- trains the model on the clear-sky ocean scene using the configs in `data_configs/2022_valid_sea_clear` that were generated in the previous step.
+- trains the model on the clear-sky ocean scene using the configs in `data_configs/2022_valid_ocean_clear` that were generated in the previous step.
 ~~~
 python src/deep_obs/train.py \
     --config configs/innovations_127.yaml \
@@ -85,4 +85,4 @@ If you use this code or these methods in your research, please cite:
   year={2026}
 }
 ```
-© 2026 THE MITRE CORPORATION. ALL RIGHTS RESERVED. FOR INTERNAL MITRE USE.
+© 2026 THE MITRE CORPORATION. ALL RIGHTS RESERVED. Approved for public release. Distribution unlimited. Case 26-0098.

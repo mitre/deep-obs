@@ -1,3 +1,5 @@
+# (C) 2026 The MITRE Corporation. All Rights Reserved.
+
 import s3fs
 from datetime import datetime, timedelta
 import os

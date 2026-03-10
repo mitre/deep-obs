@@ -1,3 +1,5 @@
+# (C) 2026 The MITRE Corporation. All Rights Reserved.
+
 import torch.nn as nn
 import torch
 

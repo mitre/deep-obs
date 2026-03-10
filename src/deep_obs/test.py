@@ -1,3 +1,5 @@
+# (C) 2026 The MITRE Corporation. All Rights Reserved.
+
 import torch
 from torch.utils.data import DataLoader
 

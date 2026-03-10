@@ -1,3 +1,5 @@
+# (C) 2026 The MITRE Corporation. All Rights Reserved.
+
 import os.path as osp
 import numpy as np
 import xarray as xr
