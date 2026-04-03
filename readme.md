@@ -81,7 +81,7 @@ If you use this code or these methods in your research, please cite:
 @article{lieberman2026deep,
   title={Deep-Learned Observation Operators for Artificial Intelligence Weather Forecasting Models},
   author={Kelsey Lieberman, Laura Slivinski, Matt Bender, Chris Miller, Josh DaRosa, Nick Krall, Mohammad Ridhwaan Alam, Nick Silverman, Sergey Frolov},
-  journal={XXXX.XXXXX},
+  journal={https://arxiv.org/abs/2604.00082},
   year={2026}
 }
 ```
